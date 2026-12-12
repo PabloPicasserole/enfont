@@ -1,0 +1,13 @@
+{
+  "name": "enfont",
+  "version": "0.1.0",
+  "description": "Try fonts and colours on your real page. A drop-in panel for local previews: inspect text, compare A/B/C, find fonts by vibe across Fontsource, Google Fonts, Font Squirrel and DaFont, export CSS, Tailwind or tokens.",
+  "license": "MIT",
+  "main": "dist/enfont.js",
+  "files": ["dist", "tools", "README.md", "FONT-SOURCING.md", "LICENSE"],
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "keywords": ["fonts", "typography", "font-picker", "design-tools", "devtools", "fontsource", "google-fonts", "ai"],
+  "repository": {"type": "git", "url": "https://github.com/PabloPicasserole/enfont.git"}
+}

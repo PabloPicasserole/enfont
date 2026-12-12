@@ -1,0 +1,64 @@
+@font-face { font-family: 'EFH Fraunces'; src: url('./fraunces.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'EFH Inter'; src: url('./inter.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'EFH Bricolage'; src: url('./bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; }
+
+.efh {
+  & .ss-stage { overflow: hidden; background: var(--ss-well); }
+
+  /* The product: the developer's page, pinned top-left, off the bottom */
+  & .efh-win { position: absolute; top: 40px; left: 40px; width: 660px; height: 500px; box-shadow: var(--ss-shadow-hero); }
+  & .efh-page { position: relative; height: 100%; background: #fff9e8; padding: 0 36px; overflow: hidden; }
+  & .efh-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; border-bottom: 1.5px solid #19191620; }
+  & .efh-logo { display: inline-flex; align-items: center; gap: 8px; }
+  & .efh-disc { width: 20px; height: 20px; border-radius: 50%; background: repeating-linear-gradient(90deg, #ff512d 0 3px, transparent 3px 5px); }
+  & .efh-links { display: inline-flex; gap: 14px; }
+  & .efh-copy { position: relative; display: grid; justify-items: start; gap: 0; padding-top: 34px; }
+  & .efh-head { position: relative; margin: 26px 0 26px; }
+  & .efh-h { font: 600 88px/0.9 'EFH Fraunces', serif; letter-spacing: -0.035em; color: #191916; }
+  & .efh-h em { font-style: normal; color: #ff512d; }
+  /* Inspect mode's outline and label, as the panel draws them */
+  & .efh-box { position: absolute; inset: -8px -12px -10px -10px; border: 2px solid #ffcd65; border-radius: 4px; background: #ffcd6518; }
+  & .efh-tag { position: absolute; left: -12px; bottom: calc(100% + 16px); white-space: nowrap; background: #181818; color: #ffcd65; font: 500 12px/1.3 'EFH Inter', sans-serif; padding: 4px 8px; border-radius: 6px; }
+  & .efh-lines { display: grid; gap: 9px; margin-bottom: 22px; }
+  /* The page's art: a record, under the panel, off the window's edge */
+  & .efh-art { position: absolute; right: -120px; top: 96px; width: 330px; height: 330px; border-radius: 50%; background: repeating-radial-gradient(circle, #191916 0 3px, #2b2925 3px 5px); }
+  & .efh-art span { position: absolute; inset: 120px; border-radius: 50%; background: #f6c540; box-shadow: 0 0 0 4px #191916; }
+
+  /* The tool: enFont's dark panel, straddling the window's right edge */
+  & .efh-panel { position: absolute; top: 91px; left: 560px; width: 280px; padding: 14px; border-radius: 18px; background: #181818; color: #f8f6f0; font: 500 13px/1.3 'EFH Inter', sans-serif; letter-spacing: -0.01em; box-shadow: 0 18px 50px #0003, 0 2px 8px #0002; border: 1px solid #ffffff1f; }
+  & .efh-darkbar { background: #ffffff2a !important; }
+  & .efh-top { display: flex; align-items: center; justify-content: space-between; }
+  & .efh-brand { display: inline-flex; align-items: center; gap: 8px; }
+  & .efh-mark { display: grid; place-items: center; width: 28px; height: 26px; border-radius: 8px; background: #ffcd65; color: #181818; font: 700 15px/1 'EFH Bricolage', sans-serif; letter-spacing: -0.06em; }
+  & .efh-name { font: 650 16px/1.3 'EFH Inter', sans-serif; letter-spacing: -0.04em; color: #f8f6f0; }
+  & .efh-icons { display: inline-flex; gap: 10px; }
+  & .efh-icons .ss-bar { background: #ffffff33 !important; }
+  & .efh-tabs { display: flex; gap: 2px; margin: 12px 0; padding: 3px; border-radius: 10px; background: #09090980; }
+  & .efh-tab { flex: 1; display: grid; place-items: center; height: 26px; border-radius: 7px; font-size: 12px; }
+  & .efh-tab.on { background: #fff; color: #181818; font-weight: 600; }
+  & .efh-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  & .efh-row + .efh-row { margin-top: 8px; }
+  & .efh-select { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; background: #ffffff10; border: 1px solid #ffffff14; font-size: 13px; }
+  & .efh-caret { width: 7px; height: 7px; border-right: 1.5px solid #c2c2be; border-bottom: 1.5px solid #c2c2be; transform: translateY(-2px) rotate(45deg); }
+  & .efh-step { display: grid; place-items: center; width: 34px; height: 38px; border-radius: 8px; background: #ffffff10; font-size: 20px; line-height: 1; color: #f8f6f0; }
+  & .efh-heart { color: #ffcd65; font-size: 16px; }
+  & .efh-font { flex: 1; display: flex; align-items: center; height: 38px; padding: 0 12px; border-radius: 8px; background: #ffffff10; font: 600 18px/1 'EFH Fraunces', serif; letter-spacing: -0.02em; }
+  & .efh-slider { margin-top: 16px; }
+  & .efh-slabel { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+  & .efh-val { color: #c2c2be; font-variant-numeric: tabular-nums; }
+  & .efh-track { height: 4px; margin-top: 9px; border-radius: 2px; background: #ffffff24; }
+  & .efh-track span { position: relative; display: block; height: 100%; border-radius: 2px; background: #ffcd65; }
+  & .efh-track span::after { content: ''; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #ffcd65; }
+  & .efh-foot { display: flex; align-items: center; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #ffffff22; }
+  & .efh-cmp { color: #c2c2be; font-size: 12px; margin-right: 2px; }
+  & .efh-slot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #ffffff10; font-size: 12.5px; font-weight: 600; }
+  & .efh-slot.filled { box-shadow: inset 0 -2px #ffcd65; }
+  & .efh-slot.on { background: #ffcd65; color: #181818; }
+  & .efh-orig { flex: 1; display: grid; place-items: center; height: 30px; border-radius: 8px; background: #ffffff10; }
+
+  /* Phone column: the panel over the page's top, the headline whole below */
+  & .ss-stage[data-layout='compact'] .efh-win { top: 200px; left: 16px; width: 360px; }
+  & .ss-stage[data-layout='compact'] .efh-panel { top: 16px; left: 40px; width: 278px; }
+  & .ss-stage[data-layout='compact'] .efh-panel .efh-slider:nth-of-type(2),
+  & .ss-stage[data-layout='compact'] .efh-art { display: none; }
+}
