@@ -26,6 +26,7 @@ fs.writeFileSync(here('dist/FONT-LICENSES.txt'),license);
 const demo=read('demo/index.html');
 fs.mkdirSync(here('docs'),{recursive:true});
 fs.writeFileSync(here('docs/index.html'),demo
+  .replace('<script src="made-fonts.js"></script>',()=>'<script>'+read('demo/made-fonts.js')+'</script>')
   .replace('<script src="../dist/enfont-fonts.js"></script>',()=>'<script>'+pack+'</script>')
   .replace('<script src="../dist/enfont.js"></script>',()=>'<script>'+panel+'</script>'));
 const kb=f=>Math.round(fs.statSync(here(f)).size/1024)+' KB';

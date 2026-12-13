@@ -13,10 +13,16 @@ No scope limits: this is the full list, roughly in build order. Done items stay 
 - Exports: preview CSS, CSS variables, Tailwind v4/v3, W3C design tokens, install notes, JSON handoff; JSON import
 - Public JavaScript API and `enfont:change` event for assistants and tests
 
-## Next: AI vibe-to-fonts (the headline feature)
-- **Agent bridge.** A small local MCP server (`npx enfont-mcp`) that talks to the panel over a localhost WebSocket, so Claude Code, Codex or any MCP client can read the project, write a vibe brief, search, load a shortlist, pin A/B/C and read back the owner's picks without a browser tool.
-- **Claude Code skill.** `/enfont`: reads brand notes, copy and CSS, proposes a brief, runs the search, checks licences, sets up the comparison, and writes production CSS once the owner picks.
-- **Find fonts like this.** Drop or paste a screenshot of type you like. The assistant's vision describes it and maps it to moods and styles; an offline option compares rendered glyph shapes locally.
+## 0.2 (built)
+- **Agent bridge.** `enfont-mcp`: a dependency-free MCP server. The panel connects over Server-Sent Events on 127.0.0.1:7357, and only local origins are allowed. A second assistant relays through the first. Tools: status, read page, search, load, apply, compare with labels and reasons, show, state, export, make font, open in Fontra.
+- **Claude Code skill.** `skill/enfont`: vibe brief, search, three directions, hand-off.
+- **Font maker.** A pen run along Hershey skeletons (sans, serif, script, cursive, blackletter), with weight, contrast, nib angle, width, slant, x-height, roundness, caps and spacing. Also takes hand-drawn SVG glyphs. Writes TTF and UFO.
+- **Fontra round trip.** `enfont_open_in_fontra` launches Fontra if it is installed. The UFO is watched, so every save rebuilds the TTF and reloads it on the page.
+
+## Next: AI
+- **Find fonts like this.** Drop or paste a screenshot of type you like. The assistant's vision describes it and maps it to moods and styles. An offline option compares rendered glyph shapes locally.
+- **Better made fonts.** Remove overlaps so sources are cleaner in Fontra; add kerning, more skeletons (a humanist sans, a slab), accented letters (Latin-1), bold/light masters as a designspace so Fontra can interpolate, and WOFF2 output.
+- **Remix a font.** Start from an OFL font instead of a skeleton (widen, round, slant, change x-height), renamed as the licence requires.
 - **Local vibe box.** Optional in-panel vibe search through a local model (Ollama) for people without an agent. No API key, no cost.
 - **Better ranking.** Blend Google's mood scores with style tags (geometric, humanist, slab…), popularity and the owner's favourites.
 

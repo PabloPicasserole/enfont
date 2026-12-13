@@ -1,13 +1,44 @@
 {
   "name": "enfont",
-  "version": "0.1.0",
-  "description": "Try fonts and colours on your real page. A drop-in panel for local previews: inspect text, compare A/B/C, find fonts by vibe across Fontsource, Google Fonts, Font Squirrel and DaFont, export CSS, Tailwind or tokens.",
+  "version": "0.2.0",
+  "description": "Try fonts on your real page, with your AI assistant. A drop-in panel for local previews plus an MCP bridge: find fonts by vibe, compare A/B/C, design a custom font and refine it in Fontra, export CSS, Tailwind or tokens.",
   "license": "MIT",
   "main": "dist/enfont.js",
-  "files": ["dist", "tools", "README.md", "FONT-SOURCING.md", "LICENSE"],
+  "files": [
+    "dist",
+    "bridge",
+    "skill",
+    "tools",
+    "README.md",
+    "FONT-SOURCING.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "node build.cjs"
+    "build": "node build.cjs",
+    "mcp": "node bridge/server.mjs"
   },
-  "keywords": ["fonts", "typography", "font-picker", "design-tools", "devtools", "fontsource", "google-fonts", "ai"],
-  "repository": {"type": "git", "url": "https://github.com/PabloPicasserole/enfont.git"}
+  "keywords": [
+    "fonts",
+    "typography",
+    "font-picker",
+    "design-tools",
+    "devtools",
+    "fontsource",
+    "google-fonts",
+    "ai",
+    "mcp",
+    "claude",
+    "font-generator",
+    "fontra"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PabloPicasserole/enfont.git"
+  },
+  "bin": {
+    "enfont-mcp": "bridge/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

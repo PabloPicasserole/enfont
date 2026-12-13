@@ -86,3 +86,9 @@ footer [data-slot][aria-pressed=true]{box-shadow:none}
   header{position:sticky;top:0;background:#181818;padding-block:9px;z-index:1}
   nav{margin:3px 0 12px}
 }
+#aiDot{font:700 10px/1 system-ui,sans-serif;letter-spacing:.04em;background:#3ddc97;color:#10251b;border-radius:99px;padding:3px 6px}
+#bridgeRow{margin-top:14px;padding-top:12px;border-top:1px solid #333;align-items:flex-start}
+#bridgeRow span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#bridgeRow small{color:#a9a9a9}
+#bridgeRow code{font-size:11px}
+#bridgeRow button{flex:none}

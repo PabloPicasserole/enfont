@@ -57,11 +57,22 @@ h2{font-size:42px;margin:0 0 20px;letter-spacing:-.055em}
 </main>
 <footer><span>Friday · 8 PM</span><span>Room 02 &nbsp; / &nbsp; 33⅓ RPM</span><span>Admission by donation</span></footer>
 <section id="schedule"><h2>On the turntable</h2><p>8 PM &nbsp; A-side picks from the collection<br>9 PM &nbsp; Your records, your stories</p></section>
+<script src="made-fonts.js"></script>
 <script>
 for(let i=0;i<51;i++)document.querySelector('#rings').insertAdjacentHTML('beforeend','<circle r="'+(111+i*3.05)+'" stroke-width="'+(i%9===0?2:.85)+'"/>');
 for(let i=0;i<15;i++)document.querySelector('#petals').insertAdjacentHTML('beforeend','<path transform="rotate('+i*24+')" d="M0 -65Q-53 -220 0 -251Q52 -222 0 -65Z"/>');
-window.enFontOptions={project:"enfont-demo",roles:{Headlines:'h1,h2',Body:'p',Wordmark:'.wordmark',Labels:'.tag,.event,footer',Button:'a'}};
+window.enFontOptions={project:"enfont-demo",roles:{Headlines:'h1,h2',Body:'p',Wordmark:'.wordmark',Labels:'.tag,.event,footer',Button:'a'},
+  // fonts made for this page by enFont's font maker (what your assistant does with enfont_make_font)
+  fonts:(window.enFontMadeFonts||[]).map(f=>({...f,source:'made'}))};
 </script>
 <script src="../dist/enfont-fonts.js"></script>
 <script src="../dist/enfont.js"></script>
+<script>
+// First visit: three directions an assistant might pin with enfont_compare, two of them using fonts it made.
+addEventListener('load',()=>{const ef=enFont.instance;if(!ef||ef.hasSlots())return;ef.compare([
+  {label:'Made for Side B',why:'Groove Sans, drawn by the font maker: round, chunky and friendly like a record label.',type:{Headlines:{family:'Groove Sans'},Wordmark:{family:'Groove Sans'},Body:{family:'Inter'}}},
+  {label:'Liner notes',why:'A made serif with pen contrast for headlines, like the back of a sleeve.',type:{Headlines:{family:'Liner Notes'},Wordmark:{family:'Needle Drop'},Body:{family:'Fraunces',weight:400}}},
+  {label:'Gig poster',why:'Condensed and loud from the catalogue, for comparison.',type:{Headlines:{family:'Oswald',weight:650,transform:'uppercase'},Wordmark:{family:'Oswald',weight:700},Body:{family:'Inter'}}}
+]).catch(e=>console.warn(e))});
+</script>
 </body></html>
